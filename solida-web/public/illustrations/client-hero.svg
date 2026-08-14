@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+  <defs>
+    <!-- Dégradé volontairement sombre : le bandeau porte du texte blanc
+         de petite taille. Une version plus claire (#2F6EA8 au centre)
+         faisait tomber les mentions de 11 px à 2,7:1, très en dessous
+         du seuil de lisibilité. -->
+    <linearGradient id="ciel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#091727"/>
+      <stop offset="55%" stop-color="#1B3A5C"/>
+      <stop offset="100%" stop-color="#0B1E33"/>
+    </linearGradient>
+
+    <pattern id="trameC" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#CFE2F4" stroke-width="1" stroke-opacity="0.09"/>
+    </pattern>
+
+    <radialGradient id="halo" cx="78%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#7FB2E0" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#7FB2E0" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="haloChaud" cx="12%" cy="85%" r="45%">
+      <stop offset="0%" stop-color="#C1502E" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#C1502E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="320" fill="url(#ciel)"/>
+  <rect width="1200" height="320" fill="url(#trameC)"/>
+  <rect width="1200" height="320" fill="url(#halo)"/>
+  <rect width="1200" height="320" fill="url(#haloChaud)"/>
+
+  <!-- Ruban de route : trois voies en perspective, très estompées -->
+  <g opacity="0.16" fill="none" stroke="#CFE2F4" stroke-width="2">
+    <path d="M-40 300 C 260 250, 520 235, 1240 210"/>
+    <path d="M-40 336 C 300 280, 600 262, 1240 240" stroke-dasharray="26 22"/>
+    <path d="M-40 264 C 240 222, 500 208, 1240 182" stroke-dasharray="8 26"/>
+  </g>
+
+  <!-- Constellation de boucliers : le motif de marque, en filigrane -->
+  <g fill="none" stroke="#CFE2F4" stroke-opacity="0.20" stroke-width="2">
+    <path d="M980 66 L1026 85 V116 C1026 144 1007 161 980 170 C953 161 934 144 934 116 V85 Z"/>
+    <path d="M1092 148 L1120 160 V179 C1120 196 1108 206 1092 212 C1076 206 1064 196 1064 179 V160 Z"/>
+    <path d="M886 178 L906 186 V199 C906 211 898 218 886 222 C874 218 866 211 866 199 V186 Z"/>
+  </g>
+
+  <!-- Coche d'acceptation, accent chaud unique -->
+  <path d="M962 112 L976 126 L1002 96" fill="none" stroke="#E2825D" stroke-width="7"
+        stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+</svg>

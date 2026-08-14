@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" preserveAspectRatio="xMinYMin slice">
+  <defs>
+    <!-- Trame technique discrète : évoque le quadrillage d'un constat.
+         Sur fond clair, le trait doit rester très en retrait — un
+         quadrillage trop marqué transforme la page en papier millimétré. -->
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#1B3A5C" stroke-width="1" stroke-opacity="0.10"/>
+    </pattern>
+
+    <radialGradient id="glowBlue" cx="26%" cy="16%" r="52%">
+      <stop offset="0%" stop-color="#5B9BD5" stop-opacity="0.26"/>
+      <stop offset="60%" stop-color="#5B9BD5" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#5B9BD5" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowClay" cx="6%" cy="74%" r="40%">
+      <stop offset="0%" stop-color="#C1502E" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#C1502E" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Fondu vers le fond de page (#EEF0EE) pour que la trame
+         disparaisse avant la section suivante. -->
+    <linearGradient id="fadeOut" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="55%" stop-color="#EEF0EE" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#EEF0EE" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <rect width="1200" height="800" fill="url(#glowBlue)"/>
+  <rect width="1200" height="800" fill="url(#glowClay)"/>
+  <rect width="1200" height="800" fill="url(#fadeOut)"/>
+</svg>

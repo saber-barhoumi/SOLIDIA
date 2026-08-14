@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Formes pleines uniquement : ce fichier est extrudé en 3D par SVGLoader -->
+  <path fill="#2F6EA8" fill-rule="evenodd" d="M50 6 L90 23 V50 C90 73 74 87 50 96 C26 87 10 73 10 50 V23 Z M50 17 L21 29.5 V50 C21 66.5 32.5 77.5 50 84.7 C67.5 77.5 79 66.5 79 50 V29.5 Z"/>
+  <path fill="#E2825D" d="M35.5 49.5 L31 54.2 L45.5 68 L69.5 40.5 L64.6 36.2 L45 58.6 Z"/>
+</svg>

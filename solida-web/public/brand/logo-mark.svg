@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="SOLIDA">
+  <path d="M24 3 L43 11 V23 C43 35 35 42.5 24 46 C13 42.5 5 35 5 23 V11 Z" fill="#1B3A5C"/>
+  <path d="M24 3 L43 11 V23 C43 35 35 42.5 24 46 Z" fill="#0E2138"/>
+  <path d="M15.5 24.5 L21 30 L33 17" stroke="#E2825D" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

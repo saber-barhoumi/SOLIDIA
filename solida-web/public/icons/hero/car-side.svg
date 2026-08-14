@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110" width="200" height="110">
+  <!--
+    Profil de véhicule, formes pleines uniquement : ce fichier est
+    extrudé en volume par SVGLoader. Vitres, passages de roue et
+    optique sont des TROUS (fill-rule evenodd) et non des formes
+    posées par-dessus — deux surfaces coplanaires produiraient un
+    scintillement (z-fighting) au rendu.
+  -->
+  <path fill="#2F6EA8" fill-rule="evenodd" d="
+    M12 74 C12 61 15 55 26 53 L52 51 L68 27 C70.5 22 75 20 80 20
+    L120 20 C125 20 129.5 22 132 27 L148 51 L174 53
+    C185 55 188 61 188 74 L188 79 C188 82 185.5 84 182 84
+    L18 84 C14.5 84 12 82 12 79 Z
+
+    M76 30 L96 30 L96 49 L62 49 Z
+    M104 30 L120 30 L133 49 L104 49 Z
+
+    M48 84 m-14 0 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0
+    M152 84 m-14 0 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0
+
+    M15 57 L27 56 L28 67 L15 66 Z
+  "/>
+
+  <circle cx="48" cy="84" r="12.5" fill="#C1502E"/>
+  <circle cx="152" cy="84" r="12.5" fill="#C1502E"/>
+  <path fill="#E0A94E" d="M15.6 57.6 L26.4 56.7 L27.3 66.4 L15.6 65.4 Z"/>
+</svg>

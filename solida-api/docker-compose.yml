@@ -1,0 +1,63 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: solida-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-solida}
+      POSTGRES_USER: ${POSTGRES_USER:-solida}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?definir POSTGRES_PASSWORD dans .env}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      # L'API attend que la base réponde vraiment, pas seulement que le
+      # conteneur soit lancé : sans cela, la migration au démarrage
+      # échoue une fois sur deux.
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-solida} -d ${POSTGRES_DB:-solida}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  auth-api:
+    build:
+      context: .
+      dockerfile: microservices/Auth/Dockerfile
+    container_name: solida-auth-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+      ASPNETCORE_URLS: http://+:8080
+      # Le double tiret bas remplace le deux-points des sections.
+      CONNECTIONSTRINGS__AUTHDATABASE: >-
+        Host=postgres;Port=5432;Database=${POSTGRES_DB:-solida};Username=${POSTGRES_USER:-solida};Password=${POSTGRES_PASSWORD};SearchPath=auth
+      AUTH__JWTSECRET: ${AUTH_JWT_SECRET:?definir AUTH_JWT_SECRET dans .env}
+      AUTH__SEEDADMINEMAIL: ${AUTH_ADMIN_EMAIL:-admin@solida.tn}
+      AUTH__SEEDADMINPASSWORD: ${AUTH_ADMIN_PASSWORD:?definir AUTH_ADMIN_PASSWORD dans .env}
+      # Comptes de démonstration. Le code les ignore de toute façon hors
+      # environnement Development, quelle que soit cette valeur.
+      AUTH__SEEDTESTUSERS: ${AUTH_SEED_TEST_USERS:-false}
+      AUTH__TESTUSERPASSWORD: ${AUTH_TEST_USER_PASSWORD:-}
+      CORS__ALLOWEDORIGINS__0: ${WEB_ORIGIN:-http://localhost:5173}
+    ports:
+      - "5000:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ------------------------------------------------------------------
+  # Services prévus au cahier des charges, pas encore implémentés.
+  # Déclarés ici pour figer les ports et éviter les collisions :
+  #   gateway 5100 · clients 5001 · insurance 5002 · claims 5003
+  #   documents 5004 · notifications 5005 · ai 5006
+  # RabbitMQ (5672/15672) et Redis (6379) suivront avec eux.
+  # ------------------------------------------------------------------
+
+volumes:
+  postgres-data:

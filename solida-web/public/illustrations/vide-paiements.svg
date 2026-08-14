@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="Aucun paiement enregistré">
+  <!-- Carte bancaire stylisée, sans marque : les logos des réseaux
+       sont déposés et n'ont rien à faire dans une illustration. -->
+  <g transform="rotate(-7 160 108)">
+    <rect x="66" y="58" width="188" height="116" rx="14" fill="#EDF2F6"
+          stroke="#CDD4D8" stroke-width="2"/>
+  </g>
+
+  <rect x="76" y="46" width="188" height="116" rx="14" fill="#FFFFFF"
+        stroke="#2F6EA8" stroke-width="2.5"/>
+  <rect x="76" y="70" width="188" height="16" fill="#1B3A5C"/>
+
+  <!-- Puce -->
+  <rect x="94" y="100" width="30" height="23" rx="5" fill="#E0A94E"/>
+  <path d="M94 111 H124 M109 100 V123" stroke="#FFFFFF" stroke-width="1.6" opacity="0.7"/>
+
+  <!-- Numéro masqué -->
+  <g fill="#CDD4D8">
+    <rect x="94" y="136" width="30" height="7" rx="3.5"/>
+    <rect x="132" y="136" width="30" height="7" rx="3.5"/>
+    <rect x="170" y="136" width="30" height="7" rx="3.5"/>
+    <rect x="208" y="136" width="38" height="7" rx="3.5"/>
+  </g>
+
+  <!-- Dinar tunisien : la devise fait partie du sujet -->
+  <circle cx="246" cy="112" r="24" fill="#35604A"/>
+  <text x="246" y="119" text-anchor="middle" font-family="Georgia, serif"
+        font-size="17" font-weight="bold" fill="#FFFFFF">DT</text>
+</svg>

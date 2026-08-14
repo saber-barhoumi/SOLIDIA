@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Anneau en forme de bouclier, placé en arrière-plan du véhicule. -->
+  <path fill="#1B3A5C" fill-rule="evenodd" d="
+    M100 8 L186 44 V102 C186 148 152 180 100 196 C48 180 14 148 14 102 V44 Z
+    M100 30 L34 57.5 V102 C34 137 59 162 100 175.5 C141 162 166 137 166 102 V57.5 Z
+  "/>
+</svg>

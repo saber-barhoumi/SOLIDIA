@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="Aucun sinistre déclaré">
+  <!-- Absence de sinistre = bonne nouvelle. L'illustration est donc
+       apaisante (vert sauge, coche) et non un avertissement. -->
+  <circle cx="160" cy="100" r="74" fill="#EAF0EC"/>
+  <circle cx="160" cy="100" r="74" fill="none" stroke="#35604A" stroke-opacity="0.18" stroke-width="2"/>
+
+  <path d="M160 44 L206 63 V101 C206 133 187 152 160 162 C133 152 114 133 114 101 V63 Z"
+        fill="#FFFFFF" stroke="#35604A" stroke-width="3" stroke-linejoin="round"/>
+
+  <path d="M141 101 L155 115 L182 86" fill="none" stroke="#35604A" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Traits de sérénité -->
+  <g stroke="#35604A" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round">
+    <path d="M44 76 H74"/>
+    <path d="M32 100 H62"/>
+    <path d="M44 124 H74"/>
+    <path d="M246 76 H276"/>
+    <path d="M258 100 H288"/>
+    <path d="M246 124 H276"/>
+  </g>
+</svg>
